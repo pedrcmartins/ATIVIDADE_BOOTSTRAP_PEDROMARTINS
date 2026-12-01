@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 1 - Cartão de Visitas Digital</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; }
+        .navbar { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .card { border: 0; border-radius: 1rem; }
+        .btn { border-radius: .6rem; font-weight: 600; }
+        h2, h3 { letter-spacing: -.3px; }
+
+        /* Fundo e cartão: tons de amarelo criativo */
+        body { background: linear-gradient(180deg, #fff8d6, #ffe566); min-height: 100vh; }
+        .card { position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(33,37,41,.20) !important; }
+        /* Faixa de cores no topo do cartão (referência a paleta de cores de design) */
+        .card::before { content: ''; display: block; height: 10px; background: linear-gradient(90deg, #ff3d57 0 33%, #ffd400 33% 66%, #2b59ff 66% 100%); }
+        .card-title { font-weight: 700; }
+        .card img { box-shadow: 8px 8px 0 #ffd400; }
+
+        /* Botões */
+        .btn { padding: .7rem; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+        .btn-laranja { background-color: #212529; color: #fff; }
+        .btn-laranja:hover { background-color: #000; color: #fff; }
+        .btn-verde { background-color: #ff3d57; color: #fff; }
+        .btn-verde:hover { background-color: #e02542; color: #fff; }
+        .btn-marrom { background-color: #2b59ff; color: #fff; }
+        .btn-marrom:hover { background-color: #1a3fcc; color: #fff; }
+
+        /* Acabamento geral */
+        body { font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        .navbar { background: linear-gradient(90deg, #212529, #343a40) !important; }
+        .navbar-brand { letter-spacing: .5px; }
+        .nav-link { border-radius: .5rem; margin-left: .25rem; transition: background .2s; }
+        .nav-link:hover { background: rgba(255,255,255,.1); }
+        .nav-link.active { background: #ff3d57; color: #fff !important; }
+        h2 { font-weight: 700; }
+        footer { border-top: 1px solid rgba(0,0,0,.08); }
+        .card-body { padding: 2.2rem !important; }
+        .card-title { font-size: 1.6rem; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a href="index.html" class="navbar-brand fw-bold">Portal do Desenvolvedor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Início</a></li>
+                    <li class="nav-item"><a href="desafio1.html" class="nav-link active">Desafio 1</a></li>
+                    <li class="nav-item"><a href="desafio2.html" class="nav-link">Desafio 2</a></li>
+                    <li class="nav-item"><a href="desafio3.html" class="nav-link">Desafio 3</a></li>
+                    <li class="nav-item"><a href="desafio4.html" class="nav-link">Desafio 4</a></li>
+                    <li class="nav-item"><a href="desafio5.html" class="nav-link">Desafio 5</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <div class="card mx-auto shadow" style="max-width: 420px;">
+            <div class="card-body text-center p-4">
+                <img src="https://picsum.photos/seed/perfil/240" class="rounded-circle mb-3 border border-3" style="border-color: #212529 !important;" alt="Foto de perfil">
+                <h3 class="card-title fw-bold">Lucas Bresser</h3>
+                <p class="mb-3 fw-semibold" style="color: #ff3d57;">Designer gráfico</p>
+                <p class="card-text">Criando identidades visuais, logotipos e peças gráficas que dão cara à sua marca há mais de dez anos em Curitiba e região</p>
+                <div class="d-grid gap-2">
+                    <a href="https://wa.me/5541999999999" class="btn btn-laranja">WhatsApp</a>
+                    <a href="https://instagram.com/" class="btn btn-verde">Instagram</a>
+                    <a href="mailto:lucas@exemplo.com" class="btn btn-marrom">E-mail</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center text-muted py-4 mt-5 small">
+        Desafio 1 • 2º Ano DS • SESI/SENAI Campo Largo
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

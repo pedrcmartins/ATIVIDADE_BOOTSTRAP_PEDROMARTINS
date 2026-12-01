@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 5 - Painel Operacional</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; }
+        .navbar { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .card { border: 0; border-radius: 1rem; }
+        .btn { border-radius: .6rem; font-weight: 600; }
+        h2, h3 { letter-spacing: -.3px; }
+
+        /* Paleta Mercado Free: amarelo #ffe600, azul #3483fa, azul escuro #2d3277, verde #00a650 */
+        body { background-color: #ebebeb !important; }
+        .card { box-shadow: 0 1px 4px rgba(0,0,0,.15); overflow: hidden; }
+        .table thead th { font-weight: 600; padding: .85rem 1rem; }
+        .table thead.table-dark { --bs-table-bg: #2d3277; --bs-table-border-color: #3d4390; }
+        .table td { padding: .8rem 1rem; }
+        .badge { padding: .45em .8em; border-radius: 2rem; }
+        .badge.bg-primary { background-color: #3483fa !important; }
+        .badge.bg-success { background-color: #00a650 !important; }
+        .badge.bg-warning { background-color: #ffe600 !important; }
+        .modal-content { border: 0; border-radius: 1rem; }
+        .btn-primary { background-color: #3483fa; border-color: #3483fa; }
+        .btn-primary:hover { background-color: #2968c8; border-color: #2968c8; }
+        .form-control:focus, .form-select:focus { border-color: #3483fa; box-shadow: 0 0 0 .2rem rgba(52,131,250,.25); }
+        .alert-info { background: #fff9bf; border-color: #ffe600; color: #2d3277; }
+
+        /* Acabamento geral */
+        body { font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        .navbar { background: #ffe600 !important; box-shadow: 0 1px 0 rgba(0,0,0,.1); }
+        .navbar-brand { letter-spacing: .5px; color: #2d3277 !important; }
+        .navbar-toggler { border-color: rgba(45,50,119,.4); }
+        .navbar-toggler-icon { filter: invert(1); }
+        .nav-link { border-radius: .5rem; margin-left: .25rem; transition: background .2s; color: #2d3277 !important; }
+        .nav-link:hover { background: rgba(45,50,119,.12); }
+        .nav-link.active { background: #3483fa; color: #fff !important; }
+        h2 { font-weight: 700; }
+        footer { border-top: 1px solid rgba(0,0,0,.08); }
+        h2 { border-left: 5px solid #3483fa; padding-left: .75rem; color: #2d3277; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a href="index.html" class="navbar-brand fw-bold">Portal do Desenvolvedor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Início</a></li>
+                    <li class="nav-item"><a href="desafio1.html" class="nav-link">Desafio 1</a></li>
+                    <li class="nav-item"><a href="desafio2.html" class="nav-link">Desafio 2</a></li>
+                    <li class="nav-item"><a href="desafio3.html" class="nav-link">Desafio 3</a></li>
+                    <li class="nav-item"><a href="desafio4.html" class="nav-link">Desafio 4</a></li>
+                    <li class="nav-item"><a href="desafio5.html" class="nav-link active">Desafio 5</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+
+        <div class="alert alert-info alert-dismissible fade show" role="alert" id="alertaPendentes">
+            <strong>Atenção!</strong> Há <span id="qtdPendentes">2</span> entregas aguardando saída.
+            <button class="btn-close" type="button" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Entregas - Mercado Free</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovaEntrega">
+                + Nova Entrega
+            </button>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Destino</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaEntregas">
+                        <tr><td>#1001</td><td>Campus da Indústria</td><td>Curitiba</td><td><span class="badge bg-warning text-dark">Pendente</span></td></tr>
+                        <tr><td>#1002</td><td>Hospital Santa Maria</td><td>Campo Magro</td><td><span class="badge bg-primary">Em rota</span></td></tr>
+                        <tr><td>#1003</td><td>Colégio Sesi da Indústria</td><td>Campo Largo</td><td><span class="badge bg-success">Finalizado</span></td></tr>
+                        <tr><td>#1004</td><td>Ótica Zerezes - Unidade Barigui</td><td>Curitiba</td><td><span class="badge bg-warning text-dark">Pendente</span></td></tr>
+                        <tr><td>#1005</td><td>Tia Salgados</td><td>Ponta Grossa</td><td><span class="badge bg-primary">Em rota</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovaEntrega" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content" id="formEntrega">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cadastrar Entrega</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Cliente</label>
+                        <input type="text" id="cliente" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Destino</label>
+                        <input type="text" id="destino" class="form-control" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Status</label>
+                        <select id="status" class="form-select">
+                            <option value="Pendente|warning text-dark">Pendente</option>
+                            <option value="Em rota|primary">Em rota</option>
+                            <option value="Finalizado|success">Finalizado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="text-center text-muted py-4 mt-5 small">
+        Desafio 5 • 2º Ano DS • SESI/SENAI Campo Largo
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let codigo = 1006;
+
+        // Atualiza o aviso com a quantidade de entregas pendentes
+        function atualizarPendentes() {
+            const total = document.querySelectorAll('#listaEntregas .badge.bg-warning').length;
+            const alerta = document.getElementById('alertaPendentes');
+            document.getElementById('qtdPendentes').textContent = total;
+            alerta.classList.toggle('d-none', total === 0);
+        }
+
+        document.getElementById('formEntrega').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const partes = document.getElementById('status').value.split('|');
+            const linha = document.createElement('tr');
+            linha.innerHTML = '<td>#' + codigo++ + '</td><td></td><td></td><td><span class="badge bg-' + partes[1] + '">' + partes[0] + '</span></td>';
+            linha.children[1].textContent = document.getElementById('cliente').value;
+            linha.children[2].textContent = document.getElementById('destino').value;
+            document.getElementById('listaEntregas').appendChild(linha);
+            this.reset();
+            bootstrap.Modal.getInstance(document.getElementById('modalNovaEntrega')).hide();
+            atualizarPendentes();
+        });
+    </script>
+</body>
+</html>

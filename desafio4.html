@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 4 - Ordem de Serviço</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; }
+        .navbar { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .card { border: 0; border-radius: 1rem; }
+        .btn { border-radius: .6rem; font-weight: 600; }
+        h2, h3 { letter-spacing: -.3px; }
+
+        body { background: linear-gradient(180deg, #eef3fb, #e2eaf6) !important; min-height: 100vh; }
+        .card { box-shadow: 0 10px 30px rgba(13,59,153,.12) !important; border-top: 6px solid #198754; }
+        .form-control, .form-select, .input-group-text { border-radius: .5rem; }
+        .form-control:focus, .form-select:focus { box-shadow: 0 0 0 .2rem rgba(25,135,84,.25); border-color: #198754; }
+        .form-label { font-weight: 600; font-size: .9rem; }
+        .input-group-text { background: #e9f5ee; color: #146c43; font-weight: 600; }
+
+        /* Blocos do formulário */
+        .secao { font-size: .95rem; font-weight: 700; color: #146c43; border-bottom: 2px solid #d1e7dd; padding-bottom: .3rem; margin-top: .5rem; }
+        .form-check-input:checked { background-color: #198754; border-color: #198754; }
+
+        /* Acabamento geral */
+        body { font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        .navbar { background: linear-gradient(90deg, #212529, #343a40) !important; }
+        .navbar-brand { letter-spacing: .5px; }
+        .nav-link { border-radius: .5rem; margin-left: .25rem; transition: background .2s; }
+        .nav-link:hover { background: rgba(255,255,255,.1); }
+        .nav-link.active { background: #198754; color: #fff !important; }
+        h2 { font-weight: 700; }
+        footer { border-top: 1px solid rgba(0,0,0,.08); }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a href="index.html" class="navbar-brand fw-bold">Portal do Desenvolvedor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Início</a></li>
+                    <li class="nav-item"><a href="desafio1.html" class="nav-link">Desafio 1</a></li>
+                    <li class="nav-item"><a href="desafio2.html" class="nav-link">Desafio 2</a></li>
+                    <li class="nav-item"><a href="desafio3.html" class="nav-link">Desafio 3</a></li>
+                    <li class="nav-item"><a href="desafio4.html" class="nav-link active">Desafio 4</a></li>
+                    <li class="nav-item"><a href="desafio5.html" class="nav-link">Desafio 5</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7">
+                <div class="card shadow-sm p-4">
+                    <h3 class="mb-4">Nova Ordem de Serviço - WixCell</h3>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-12 secao">Cliente</div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-control" placeholder="Ruth" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Sobrenome</label>
+                                <input type="text" class="form-control" placeholder="Goulart" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">WhatsApp</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">+55</span>
+                                    <input type="tel" class="form-control" placeholder="(41) 99999-9999" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 secao mt-4">Aparelho</div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Marca</label>
+                                <select class="form-select" id="marca" required>
+                                    <option value="">Escolha a marca</option>
+                                    <option>Apple</option>
+                                    <option>Samsung</option>
+                                    <option>Motorola</option>
+                                    <option>Xiaomi</option>
+                                    <option>LG</option>
+                                    <option value="outra">Outra</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Modelo</label>
+                                <input type="text" class="form-control" placeholder="Ex.: Galaxy A54" required>
+                            </div>
+                            <div class="col-12 d-none" id="campoOutraMarca">
+                                <label class="form-label">Qual a marca?</label>
+                                <input type="text" class="form-control" id="outraMarca" placeholder="Digite a marca do aparelho">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">IMEI / Nº de série</label>
+                                <input type="text" class="form-control" placeholder="Disque *#06# para ver o IMEI" maxlength="20">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Cor</label>
+                                <input type="text" class="form-control" placeholder="Preto">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label d-block">Acompanha</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="acCarregador">
+                                    <label class="form-check-label" for="acCarregador">Carregador</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="acCapa">
+                                    <label class="form-check-label" for="acCapa">Capa</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="acChip">
+                                    <label class="form-check-label" for="acChip">Chip</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="acCartao">
+                                    <label class="form-check-label" for="acCartao">Cartão de memória</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 secao mt-4">Serviço</div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Tipo de serviço</label>
+                                <select class="form-select" required>
+                                    <option value="">Escolha uma opção</option>
+                                    <option>Troca de tela</option>
+                                    <option>Formatação e backup</option>
+                                    <option>Troca de bateria</option>
+                                    <option>Limpeza e manutenção</option>
+                                    <option>Conector de carga</option>
+                                    <option>Reparo de placa</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Valor estimado</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input type="number" class="form-control" placeholder="0,00" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Observações</label>
+                                <textarea class="form-control" rows="3" placeholder="Descreva o problema do aparelho (ex.: tela trincada, não carrega, molhou)"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" id="ciencia" class="form-check-input" required>
+                                    <label for="ciencia" class="form-check-label">
+                                        Estou ciente do prazo e do orçamento informados
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button class="btn btn-success w-100" type="submit">Registrar Atendimento</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center text-muted py-4 mt-5 small">
+        Desafio 4 • 2º Ano DS • SESI/SENAI Campo Largo
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mostra o campo "Qual a marca?" só quando a opção "Outra" é escolhida
+        document.getElementById('marca').addEventListener('change', function () {
+            const outra = this.value === 'outra';
+            document.getElementById('campoOutraMarca').classList.toggle('d-none', !outra);
+            document.getElementById('outraMarca').required = outra;
+        });
+    </script>
+</body>
+</html>
